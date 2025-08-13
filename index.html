@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Force 141 - منظمة إلكترونية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.cdnfonts.com/css/lemonmilk" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #ffffff;
+            --black: #000000;
+            --dark-red: #8B0000;
+            --maroon: #800000;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Lemon/Milk", "Lalezar", sans-serif;
+        }
+        
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%23800000" stroke-width="1"/></svg>');
+            background-size: 20px 20px;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--black), var(--maroon));
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 3px rgba(139, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-left: 15px;
+        }
+        
+        .logo-text {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo-text span {
+            color: var(--dark-white);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: var(--dark-white);
+            color: var(--white);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23000"/><path d="M200,50 L350,200 L200,350 L50,200 Z" fill="none" stroke="%238B0000" stroke-width="5"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 0 0 5px rgba(139, 0, 0, 0.7);
+        }
+        
+        .hero h1 span {
+            color: var(--dark-red);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--light-gray);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--dark-red);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dark-red);
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            border-color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(139, 0, 0, 0.4);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+        }
+        
+        .cta-button.secondary:hover {
+            background: var(--dark-red);
+            border-color: var(--dark-red);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--dark-white);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(51, 51, 51, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--dark-red);
+        }
+        
+        .about-text h3 {
+            color: var(--white-white);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .about-features {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .feature-card {
+            background: rgba(51, 51, 51, 0.7);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 3px solid var(--dark-red);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(139, 0, 0, 0.2);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--dark-red);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        
+        /* Apply Section */
+        .apply-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="%23222"/><path d="M0,0 L200,200 M200,0 L0,200" stroke="%23800000" stroke-width="2"/></svg>');
+            background-size: cover;
+        }
+        
+        .games {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .game-card {
+            background: rgba(51, 51, 51, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--maroon);
+        }
+        
+        .game-header {
+            background: var(--maroon);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .game-header h3 {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+        
+        .game-content {
+            padding: 30px;
+        }
+        
+        .requirements-list {
+            list-style: none;
+        }
+        
+        .requirements-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .requirements-list li:before {
+            content: '•';
+            color: var(--dark-red);
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+        
+        .requirements-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><rect width="150" height="150" fill="%23222"/><circle cx="75" cy="75" r="60" fill="none" stroke="%238B0000" stroke-width="2"/></svg>');
+            background-size: cover;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+            padding: 20px;
+            background: rgba(51, 51, 51, 0.7);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-10px);
+            border-color: var(--dark-red);
+            background: rgba(139, 0, 0, 0.2);
+        }
+        
+        .social-link i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-red);
+        }
+        
+        .social-link span {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Community Section */
+        .community-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(51, 51, 51, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--dark-red);
+        }
+        
+        .community-content p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        /* About Organization Section */
+        .organization-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .org-text {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(51, 51, 51, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            border-right: 4px solid var(--dark-red);
+        }
+        
+        .org-text h3 {
+            color: var(--white-white);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .org-news {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .news-card {
+            background: rgba(51, 51, 51, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 4px solid var(--dark-red);
+        }
+        
+        .news-card i {
+            font-size: 3rem;
+            color: var(--dark-red);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--black), var(--maroon));
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+        }
+        
+        .footer-section h3 {
+            color: var(--white-white);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-white);
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--light-gray);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                right: 0;
+                background: var(--black);
+                width: 100%;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: auto;
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                grid-column: span 2;
+            }
+            
+            .footer-section {
+                flex: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">TASK FORCE ꑭ <span></span></div>
+            </div>
+            <button class="mobile-menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#home" class="active">الصفحة الرئيسية</a></li>
+                    <li><a href="#about">لمحة عن الفريق</a></li>
+                    <li><a href="#apply">التقديم</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                    <li><a href="#community">المجتمع</a></li>
+                    <li><a href="#organization">عن المنظمة</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>مرحبًا بكم في <span>TASK FORCE 141</span></h1>
+            <p>فريق عمليات خاصة نخبوي في عالم الألعاب الإلكترونية، يجمع بين التكتيكات العسكرية المتقدمة والمهارات القتالية الفائقة</p>
+            <div class="hero-buttons">
+                <a href="#apply" class="cta-button">انضم إلينا الآن</a>
+                <a href="#about" class="cta-button secondary">تعرف على الفريق</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>لمحة عن فريق Task Force 141</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>فريقنا النخبوي</h3>
+                    <p>Task Force 141 هو فريق عمليّة خاصة نخبوي في عالم ألعاب الفيديو، اشتهر بشكل كبير في سلسلة ألعاب garena delta force. يتميز الفريق بتكوين أفراد من أبطال ولاعبين عالميين يجمعون مهارات عالية في القتال والتكتيكات الحديثة، مما يجعلهم في طليعة فرق الأكشن والتكتيكات العسكرية الافتراضية.</p>
+                    <p>تأسس الفريق من قبل شخصية دندش في عالم اللعبة كفريق. اكتسب الفريق شهرة واسعة بفضل قصص اللعبة المشوقة والمهام التي تجمع بين التخفي، الهجوم، والتخطيط الاستراتيجي.</p>
+                    <p>يعتبر Team 141 رمز للإلهام لدى لاعبي الأكشن والقتال التكتيكي، ويستخدم اسمه في بعض الفعاليات والبطولات كعلامة على الاحترافية.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <i class="fas fa-crosshairs"></i>
+                        <h4>تكتيكات متقدمة</h4>
+                        <p>استراتيجيات قتالية متطورة تضعنا في الصدارة</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-trophy"></i>
+                        <h4>بطولات عالمية</h4>
+                        <p>مشاركات في أهم البطولات الإلكترونية</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h4>فريق محترف</h4>
+                        <p>أفضل اللاعبين من حول العالم</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>تدريب مستمر</h4>
+                        <p>برامج تطويرية لصقل المهارات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apply Section -->
+    <section class="apply-section" id="apply">
+        <div class="container">
+            <div class="section-title">
+                <h2>التقديم للانضمام</h2>
+            </div>
+            <div class="games">
+                <!-- Garena Delta Force Card -->
+                <div class="game-card">
+                    <div class="game-header">
+                        <h3>غارينا دلتا فورس موبايل</h3>
+                    </div>
+                    <div class="game-content">
+                        <ul class="requirements-list">
+                            <li>العمر 16 سنة فما فوق</li>
+                            <li>احترام الاعضاء والاداريين وعدم التقليل من اي لاعب</li>
+                            <li>الرتبة المطلوبة عميد خامس فما فوق</li>
+                            <li>توحيد الاسم في الدسكورد وفي اللعبة</li>
+                            <li>ان تكون متحدث اللغه العربية والانجليزية</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="margin-top: 20px; display: block; text-align: center;">تقديم طلب الانضمام</a>
+                    </div>
+                </div>
+                
+                <!-- PUBG Mobile Card -->
+                <div class="game-card">
+                    <div class="game-header">
+                        <h3>تقديم ببجي موبايل</h3>
+                    </div>
+                    <div class="game-content">
+                        <ul class="requirements-list">
+                            <li>العمر 16 سنة فما فوق</li>
+                            <li>ان تكون لديك خبره في السكرمات والبطولات</li>
+                            <li>الفريمات المطلوبة 45~120</li>
+                            <li>التقييم ايس المتفوق فما فوق</li>
+                            <li>تكون متفاعل بشكل يومي او شبه يومي</li>
+                        </ul>
+                        <a href="#" class="cta-button" style="margin-top: 20px; display: block; text-align: center;">تقديم طلب الانضمام</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+            </div>
+            <div class="social-links">
+                <a href="https://discord.gg/c4mxJC5uv5" class="social-link" target="_blank">
+                    <i class="fab fa-discord"></i>
+                    <span>الدسكورد</span>
+                </a>
+                <a href="https://www.tiktok.com/@task.force14?_t=ZS-8ypH446xhWW&_r=1" class="social-link" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                    <span>تيك توك</span>
+                </a>
+                <a href="https://www.instagram.com/task.force.esport?igsh=MXF5Zm9mNTNhdGFkdw==" class="social-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                    <span>انستجرام</span>
+                </a>
+                <a href="https://t.me/+JTqhuluFCs83ZjJi" class="social-link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span>تليجرام</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community">
+        <div class="container">
+            <div class="section-title">
+                <h2>المجتمع</h2>
+            </div>
+            <div class="community-content">
+                <p>انضم إلى مجتمع Task Force 141 وكن جزءًا من شبكة اللاعبين المحترفين. تواصل مع الأعضاء، شارك في المناقشات، وكن أول من يعرف عن الأحداث والبطولات القادمة.</p>
+                <div class="social-links">
+                    <a href="https://t.me/+JTqhuluFCs83ZjJi" class="social-link" target="_blank">
+                        <i class="fab fa-telegram"></i>
+                        <span>قناة التليجرام</span>
+                    </a>
+                    <a href="https://discord.gg/c4mxJC5uv5" class="social-link" target="_blank">
+                        <i class="fab fa-discord"></i>
+                        <span>سيرفر الدسكورد</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organization Section -->
+    <section id="organization">
+        <div class="container">
+            <div class="section-title">
+                <h2>عن المنظمة</h2>
+            </div>
+            <div class="organization-content">
+                <div class="org-text">
+                    <h3>منظمة Task Force 141</h3>
+                    <p>تأسست منظمة Task Force 141 بهدف جمع نخبة اللاعبين في الألعاب التكتيكية والعسكرية. نحن نسعى لتطوير مهارات اللاعبين وتمثيلهم في البطولات المحلية والدولية.</p>
+                    <p>تلتزم منظمتنا بقيم الاحتراف، العمل الجماعي، والتنافس الشريف. نقدم بيئة تدريبية محفزة تساعد الأعضاء على تطوير مهاراتهم وتحقيق أهدافهم في عالم الألعاب الإلكترونية.</p>
+                    <p>انضم إلينا اليوم وكن جزءًا من رحلة النجاح والتميز في عالم الألعاب التنافسية.</p>
+                </div>
+                <div class="org-news">
+                    <div class="news-card">
+                        <i class="fas fa-newspaper"></i>
+                        <h3>آخر أخبار المنظمة</h3>
+                        <p>تابع أحدث أخبارنا وأنشطتنا من خلال قناتنا الرسمية على التليجرام</p>
+                        <a href="https://t.me/tfesport" class="cta-button" target="_blank">قناة التليجرام</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المنظمة</h3>
+                    <p>Task Force 141 منظمة إلكترونية متخصصة في الألعاب التكتيكية والعسكرية، تهدف إلى تطوير مهارات اللاعبين وتمثيلهم في البطولات المحلية والدولية.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الصفحة الرئيسية</a></li>
+                        <li><a href="#about">لمحة عن الفريق</a></li>
+                        <li><a href="#apply">التقديم</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                        <li><a href="#community">المجتمع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>وسائل التواصل</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://discord.gg/c4mxJC5uv5" target="_blank">الدسكورد</a></li>
+                        <li><a href="https://www.tiktok.com/@task.force14" target="_blank">تيك توك</a></li>
+                        <li><a href="https://www.instagram.com/task.force.esport" target="_blank">انستجرام</a></li>
+                        <li><a href="https://t.me/+JTqhuluFCs83ZjJi" target="_blank">تليجرام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2025 Task Force 141. تم التطوير بواسطة فريق المنظمة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('show');
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                mainMenu.classList.remove('show');
+            });
+        });
+        
+        // Active link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
